@@ -1,4 +1,4 @@
-package com.movieapp.model;
+	package com.movieapp.model;
 
 import java.util.List;
 

@@ -18,12 +18,12 @@ function initSearchAutocomplete() {
     let currentRequest = null;
     
     searchInput.addEventListener('input', function() {
-        const keyword = this.value. trim();
+        const keyword = this.value.trim();
         
         clearTimeout(debounceTimer);
         
-        if (keyword. length < 2) {
-            suggestions. classList.remove('show');
+        if (keyword.length < 2) {
+            suggestions.classList.remove('show');
             suggestions.innerHTML = '';
             return;
         }
@@ -42,9 +42,9 @@ function initSearchAutocomplete() {
     });
     
     // Hiện lại khi focus vào input
-    searchInput. addEventListener('focus', function() {
-        if (suggestions.innerHTML && this.value.trim(). length >= 2) {
-            suggestions. classList.add('show');
+    searchInput.addEventListener('focus', function() {
+        if (suggestions.innerHTML && this.value.trim().length >= 2) {
+            suggestions.classList.add('show');
         }
     });
     
@@ -52,7 +52,7 @@ function initSearchAutocomplete() {
         const contextPath = getContextPath();
         
         // Hiện loading
-        suggestions.innerHTML = '<div class="search-loading"><span class="spinner-border spinner-border-sm me-2"></span>Đang tìm... </div>';
+        suggestions.innerHTML = '<div class="search-loading"><span class="spinner-border spinner-border-sm me-2"></span>Đang tìm...</div>';
         suggestions.classList.add('show');
         
         // Cancel request cũ
@@ -67,8 +67,8 @@ function initSearchAutocomplete() {
             signal: controller.signal
         })
         .then(response => response.json())
-        . then(movies => {
-            if (movies. length === 0) {
+        .then(movies => {
+            if (movies.length === 0) {
                 suggestions.innerHTML = '<div class="search-no-results"><i class="bi bi-search me-2"></i>Không tìm thấy phim</div>';
                 return;
             }
@@ -94,7 +94,7 @@ function initSearchAutocomplete() {
             });
             
             // Thêm link xem tất cả
-            html += `<a href="${contextPath}/tim-kiem? keyword=${encodeURIComponent(keyword)}" class="search-view-all">
+            html += `<a href="${contextPath}/tim-kiem?keyword=${encodeURIComponent(keyword)}" class="search-view-all">
                 <i class="bi bi-search me-2"></i>Xem tất cả kết quả
             </a>`;
             
@@ -103,7 +103,7 @@ function initSearchAutocomplete() {
         .catch(error => {
             if (error.name !== 'AbortError') {
                 console.error('Search error:', error);
-                suggestions. innerHTML = '<div class="search-no-results">Có lỗi xảy ra</div>';
+                suggestions.innerHTML = '<div class="search-no-results">Có lỗi xảy ra</div>';
             }
         });
     }
@@ -120,7 +120,7 @@ function initFavoriteButton() {
         const slug = this.dataset.slug;
         const name = this.dataset.name;
         const poster = this.dataset.poster;
-        const year = this.dataset. year;
+        const year = this.dataset.year;
         const isFavorite = this.dataset.favorite === 'true';
         const action = isFavorite ? 'remove' : 'add';
         
@@ -130,7 +130,7 @@ function initFavoriteButton() {
         
         const formData = new URLSearchParams();
         formData.append('action', action);
-        formData. append('slug', slug);
+        formData.append('slug', slug);
         formData.append('name', name || '');
         formData.append('poster', poster || '');
         formData.append('year', year || '0');
@@ -138,20 +138,20 @@ function initFavoriteButton() {
         fetch(getContextPath() + '/favorites', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: formData. toString()
+            body: formData.toString()
         })
-        . then(response => response.json())
+        .then(response => response.json())
         .then(data => {
             if (data.success) {
                 if (action === 'add') {
                     this.dataset.favorite = 'true';
                     this.innerHTML = '<i class="bi bi-heart-fill me-2"></i><span>Đã yêu thích</span>';
                     this.classList.remove('btn-outline-danger');
-                    this.classList. add('btn-danger');
+                    this.classList.add('btn-danger');
                 } else {
                     this.dataset.favorite = 'false';
-                    this. innerHTML = '<i class="bi bi-heart me-2"></i><span>Yêu thích</span>';
-                    this. classList.remove('btn-danger');
+                    this.innerHTML = '<i class="bi bi-heart me-2"></i><span>Yêu thích</span>';
+                    this.classList.remove('btn-danger');
                     this.classList.add('btn-outline-danger');
                 }
                 showToast(data.message, 'success');
@@ -176,7 +176,7 @@ function initRemoveFavorite() {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             
-            const slug = this.dataset. slug;
+            const slug = this.dataset.slug;
             const card = this.closest('.col');
             
             if (! confirm('Bạn có chắc muốn xóa phim này khỏi danh sách yêu thích?')) {
@@ -196,7 +196,7 @@ function initRemoveFavorite() {
                 body: formData.toString()
             })
             .then(response => response.json())
-            . then(data => {
+            .then(data => {
                 if (data.success) {
                     card.style.transition = 'all 0.3s ease';
                     card.style.transform = 'scale(0.8)';
@@ -213,7 +213,7 @@ function initRemoveFavorite() {
                     }, 300);
                 } else {
                     this.disabled = false;
-                    this. innerHTML = '<i class="bi bi-heart-fill me-1"></i>Bỏ yêu thích';
+                    this.innerHTML = '<i class="bi bi-heart-fill me-1"></i>Bỏ yêu thích';
                     showToast(data.message || 'Có lỗi xảy ra', 'error');
                 }
             })
@@ -232,7 +232,7 @@ function initBackToTop() {
     if (!btn) return;
     
     window.addEventListener('scroll', () => {
-        if (window. pageYOffset > 300) {
+        if (window.pageYOffset > 300) {
             btn.classList.add('show');
         } else {
             btn.classList.remove('show');

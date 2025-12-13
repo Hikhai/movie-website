@@ -164,7 +164,7 @@ public class SearchServlet extends HttpServlet {
         request.setAttribute("categories", categories);
         request.setAttribute("countries", countries);
 
-        request.getRequestDispatcher("/WEB-INF/views/search. jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/search.jsp").forward(request, response);
     }
 
     @Override
@@ -172,7 +172,7 @@ public class SearchServlet extends HttpServlet {
             throws ServletException, IOException {
         String keyword = request.getParameter("keyword");
         if (keyword != null && !keyword.trim().isEmpty()) {
-            response.sendRedirect(request.getContextPath() + "/tim-kiem? keyword=" +
+            response.sendRedirect(request.getContextPath() + "/tim-kiem?keyword=" +
                 java.net.URLEncoder.encode(keyword. trim(), "UTF-8"));
         } else {
             response.sendRedirect(request.getContextPath() + "/home");
